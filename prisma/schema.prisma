@@ -1,0 +1,161 @@
+// Prisma Schema for CV Generator App
+// 
+// Gerekli paketler:
+// npm install prisma @prisma/client
+// npm install -D prisma
+//
+// Migration oluşturma:
+// npx prisma migrate dev --name init
+//
+// Prisma Client generate:
+// npx prisma generate
+//
+// Prisma Studio (veritabanı görüntüleme):
+// npx prisma studio
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-1.1.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  password      String
+  emailVerified Boolean   @default(false)
+  emailVerifiedAt DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now()) @updatedAt
+  
+  // İlişkiler
+  cvs           Cv[]
+  refreshTokens RefreshToken[]
+  passwordResetTokens PasswordResetToken[]
+  emailVerificationTokens EmailVerificationToken[]
+  auditLogs     AuditLog[]
+  
+  @@index([email])
+  @@index([emailVerified])
+}
+
+model Cv {
+  id            String   @id @default(cuid())
+  userId        String
+  title         String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  rawData       String   // Form verisi (fullName, skills, experience, etc.) - JSON string olarak saklanır
+  generatedText String   // AI'dan gelen CV metni
+  
+  // Yeni alanlar - CV yönetim paneli için
+  tags          String   @default("[]") // JSON array string: ["tag1", "tag2"]
+  isFavorite    Boolean  @default(false)
+  language      String?  @default("tr") // "tr" | "en"
+  style         String?  // "corporate" | "creative" | "minimal" | "startup"
+  level         String?  // "no-experience" | "intern" | "junior" | "mid"
+  targetRole    String?  // Hedef pozisyon
+  
+  // Public link için
+  isPublic      Boolean  @default(false)
+  publicId      String?  @unique // Paylaşılabilir unique ID (nanoid)
+  
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([isFavorite])
+  @@index([publicId])
+}
+
+// Refresh Token Model - JWT refresh token rotasyonu için
+model RefreshToken {
+  id        String   @id @default(cuid())
+  token     String   @unique // Hashlenmiş token
+  userId    String
+  deviceInfo String? // User agent, IP vb.
+  expiresAt DateTime
+  revoked   Boolean  @default(false)
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+  lastUsedAt DateTime?
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+}
+
+// Password Reset Token Model
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  token     String   @unique // Hashlenmiş token
+  userId    String
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+}
+
+// Email Verification Token Model
+model EmailVerificationToken {
+  id        String   @id @default(cuid())
+  token     String   @unique // Hashlenmiş token
+  userId    String
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+}
+
+// Login Attempt Model - Rate limiting ve brute force koruması için
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  email     String
+  ipAddress String?
+  userAgent String?
+  success   Boolean  @default(false)
+  lockedUntil DateTime? // Kilit süresi
+  attemptCount Int    @default(1)
+  createdAt DateTime @default(now())
+  
+  @@index([email])
+  @@index([ipAddress])
+  @@index([createdAt])
+  @@index([lockedUntil])
+}
+
+// Audit Log Model - Güvenlik olaylarını loglama
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String   // "login_success", "login_fail", "password_reset", "email_verify", "refresh_rotate", "logout"
+  ipAddress String?
+  userAgent String?
+  metadata  String?  // JSON string - ek bilgiler
+  createdAt DateTime @default(now())
+  
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  
+  @@index([userId])
+  @@index([action])
+  @@index([createdAt])
+}
+
