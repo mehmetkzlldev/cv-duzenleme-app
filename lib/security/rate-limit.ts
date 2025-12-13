@@ -118,7 +118,7 @@ export async function checkLoginAttempts(
         lockedUntil: null,
       },
       data: {
-        lockedUntil,
+        lockedUntil: lockoutUntil,
         attemptCount: attemptCount + 1,
       },
     });

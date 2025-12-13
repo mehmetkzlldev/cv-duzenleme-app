@@ -33,16 +33,16 @@ export default function Step4Experience({ form }: Step4ExperienceProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold mb-2">İş Deneyimi</h2>
-        <p className="text-muted-foreground">
-          İş deneyimlerinizi ekleyin (opsiyonel, yoksa boş bırakabilirsiniz)
+        <h2 className="text-2xl font-bold mb-2 text-white">Work Experience</h2>
+        <p className="text-gray-400">
+          Add your work experience (optional, you can skip if you don't have any)
         </p>
       </div>
 
       {fields.length === 0 && (
         <div className="text-center py-8 border-2 border-dashed rounded-lg text-muted-foreground">
-          <p>Henüz deneyim eklenmedi</p>
-          <p className="text-sm mt-2">Deneyiminiz yoksa bu adımı atlayabilirsiniz</p>
+          <p>No experience added yet</p>
+          <p className="text-sm mt-2 text-gray-400">You can skip this step if you don't have experience</p>
         </div>
       )}
 
@@ -61,7 +61,7 @@ export default function Step4Experience({ form }: Step4ExperienceProps) {
               >
                 <SectionCard
                   index={index}
-                  title="Deneyim"
+                  title="Experience"
                   onRemove={() => remove(index)}
                 >
                   <div className="space-y-4">
@@ -162,7 +162,7 @@ export default function Step4Experience({ form }: Step4ExperienceProps) {
         className="w-full gap-2"
       >
         <Plus className="w-4 h-4" />
-        Deneyim Ekle
+        Add Experience
       </Button>
     </div>
   );

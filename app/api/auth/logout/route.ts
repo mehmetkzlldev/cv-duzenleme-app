@@ -9,6 +9,8 @@ import { revokeRefreshToken, revokeAllUserRefreshTokens } from "@/lib/security/t
 import { logAuditEvent } from "@/lib/security/audit";
 import { getClientIp, getUserAgent } from "@/lib/security/rate-limit";
 
+export const dynamic = 'force-dynamic';
+
 const logoutSchema = z.object({
   refreshToken: z.string().optional(),
   allDevices: z.boolean().optional().default(false),

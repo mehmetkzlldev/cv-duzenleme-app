@@ -10,6 +10,8 @@ import { getAuthSession } from "@/lib/auth-server";
 import { prisma } from "@/lib/prisma";
 import { nanoid } from "nanoid";
 
+export const dynamic = 'force-dynamic';
+
 export async function PATCH(
   request: NextRequest,
   { params }: { params: { id: string } }

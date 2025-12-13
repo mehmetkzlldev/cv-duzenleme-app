@@ -40,9 +40,9 @@ export default function Step2SummarySkills({ form }: Step2SummarySkillsProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold mb-2">Özet ve Yetenekler</h2>
-        <p className="text-muted-foreground">
-          Kendiniz hakkında özet bilgi ve yeteneklerinizi ekleyin
+        <h2 className="text-2xl font-bold mb-2 text-white">Summary & Skills</h2>
+        <p className="text-gray-400">
+          Add a summary about yourself and your skills
         </p>
       </div>
 
@@ -51,16 +51,17 @@ export default function Step2SummarySkills({ form }: Step2SummarySkillsProps) {
         name="summary"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Özet *</FormLabel>
+            <FormLabel className="text-white">Summary *</FormLabel>
             <FormControl>
               <Textarea
-                placeholder="Kendiniz hakkında kısa bir özet yazın (en az 10 karakter)..."
+                placeholder="Write a short summary about yourself (at least 10 characters)..."
                 rows={4}
+                className="bg-gray-800 border-gray-600 text-white placeholder-gray-400"
                 {...field}
               />
             </FormControl>
-            <FormDescription>
-              Kısa bir profesyonel özet (2-3 cümle)
+            <FormDescription className="text-gray-400">
+              A brief professional summary (2-3 sentences)
             </FormDescription>
             <FormMessage />
           </FormItem>
@@ -72,30 +73,31 @@ export default function Step2SummarySkills({ form }: Step2SummarySkillsProps) {
         name="skills"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Yetenekler *</FormLabel>
+            <FormLabel className="text-white">Skills *</FormLabel>
             <FormControl>
               <Input
-                placeholder="Örn: React, TypeScript, Node.js (virgülle ayırın)"
+                placeholder="e.g. React, TypeScript, Node.js (separate with commas)"
                 value={skillsInput}
                 onChange={(e) => {
                   const value = e.target.value;
                   form.setValue("skillsInput", value);
                   handleSkillsChange(value);
                 }}
+                className="bg-gray-800 border-gray-600 text-white placeholder-gray-400"
               />
             </FormControl>
-            <FormDescription>
-              Yeteneklerinizi virgülle ayırarak girin
+            <FormDescription className="text-gray-400">
+              Enter your skills separated by commas
             </FormDescription>
             {field.value && field.value.length > 0 && (
               <div className="flex flex-wrap gap-2 mt-2">
                 {field.value.map((skill, idx) => (
-                  <Badge key={idx} variant="secondary" className="gap-1">
+                  <Badge key={idx} variant="secondary" className="gap-1 bg-red-600 text-white hover:bg-red-700">
                     {skill}
                     <button
                       type="button"
                       onClick={() => removeSkill(idx)}
-                      className="ml-1 hover:text-destructive"
+                      className="ml-1 hover:text-white"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -114,21 +116,21 @@ export default function Step2SummarySkills({ form }: Step2SummarySkillsProps) {
           name="style"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>CV Stili *</FormLabel>
+              <FormLabel className="text-white">CV Style *</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder="CV stilini seçin" />
+                  <SelectTrigger className="bg-gray-800 border-gray-600 text-white">
+                    <SelectValue placeholder="Select CV style" />
                   </SelectTrigger>
                 </FormControl>
-                <SelectContent>
-                  <SelectItem value="corporate">Kurumsal (Resmi, Sade)</SelectItem>
-                  <SelectItem value="creative">Yaratıcı (Özgün, Dinamik)</SelectItem>
-                  <SelectItem value="minimal">Minimal (Kısa, Net)</SelectItem>
-                  <SelectItem value="startup">Startup (Esnek, Impact Odaklı)</SelectItem>
+                <SelectContent className="bg-gray-800 border-gray-600">
+                  <SelectItem value="corporate" className="text-white hover:bg-gray-700">Corporate (Formal, Clean)</SelectItem>
+                  <SelectItem value="creative" className="text-white hover:bg-gray-700">Creative (Unique, Dynamic)</SelectItem>
+                  <SelectItem value="minimal" className="text-white hover:bg-gray-700">Minimal (Short, Clear)</SelectItem>
+                  <SelectItem value="startup" className="text-white hover:bg-gray-700">Startup (Flexible, Impact Focused)</SelectItem>
                 </SelectContent>
               </Select>
-              <FormDescription>CV&apos;nin genel üslubu</FormDescription>
+              <FormDescription className="text-gray-400">Overall CV style</FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -139,21 +141,21 @@ export default function Step2SummarySkills({ form }: Step2SummarySkillsProps) {
           name="level"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Kariyer Seviyesi *</FormLabel>
+              <FormLabel className="text-white">Career Level *</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Kariyer seviyenizi seçin" />
+                  <SelectTrigger className="bg-gray-800 border-gray-600 text-white">
+                    <SelectValue placeholder="Select your career level" />
                   </SelectTrigger>
                 </FormControl>
-                <SelectContent>
-                  <SelectItem value="no-experience">Deneyimsiz (Öğrenci/Yeni Mezun)</SelectItem>
-                  <SelectItem value="intern">Stajyer</SelectItem>
-                  <SelectItem value="junior">Junior (1-3 yıl)</SelectItem>
-                  <SelectItem value="mid">Mid-Level (3+ yıl)</SelectItem>
+                <SelectContent className="bg-gray-800 border-gray-600">
+                  <SelectItem value="no-experience" className="text-white hover:bg-gray-700">No Experience (Student/Recent Graduate)</SelectItem>
+                  <SelectItem value="intern" className="text-white hover:bg-gray-700">Intern</SelectItem>
+                  <SelectItem value="junior" className="text-white hover:bg-gray-700">Junior (1-3 years)</SelectItem>
+                  <SelectItem value="mid" className="text-white hover:bg-gray-700">Mid-Level (3+ years)</SelectItem>
                 </SelectContent>
               </Select>
-              <FormDescription>Kariyer seviyeniz</FormDescription>
+              <FormDescription className="text-gray-400">Your career level</FormDescription>
               <FormMessage />
             </FormItem>
           )}

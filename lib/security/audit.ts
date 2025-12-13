@@ -10,8 +10,12 @@ export type AuditAction =
   | "password_reset_request"
   | "password_reset_success"
   | "email_verify_success"
+  | "email_verify_fail"
   | "refresh_rotate"
+  | "refresh_rotate_success"
+  | "refresh_rotate_fail"
   | "logout"
+  | "logout_all"
   | "token_revoke";
 
 /**

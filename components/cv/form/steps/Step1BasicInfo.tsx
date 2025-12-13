@@ -20,9 +20,9 @@ export default function Step1BasicInfo({ form }: Step1BasicInfoProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold mb-2">Temel Bilgiler</h2>
-        <p className="text-muted-foreground">
-          CV&apos;niz için temel kişisel bilgilerinizi girin
+        <h2 className="text-2xl font-bold mb-2 text-white">Basic Information</h2>
+        <p className="text-gray-400">
+          Enter your basic personal information for your CV
         </p>
       </div>
 
@@ -31,11 +31,15 @@ export default function Step1BasicInfo({ form }: Step1BasicInfoProps) {
         name="fullName"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Ad Soyad *</FormLabel>
+            <FormLabel className="text-white">Full Name *</FormLabel>
             <FormControl>
-              <Input placeholder="Örn: Ahmet Yılmaz" {...field} />
+              <Input
+                placeholder="e.g. John Doe"
+                className="bg-gray-800 border-gray-600 text-white placeholder-gray-400"
+                {...field}
+              />
             </FormControl>
-            <FormDescription>Tam adınızı girin</FormDescription>
+            <FormDescription className="text-gray-400">Enter your full name</FormDescription>
             <FormMessage />
           </FormItem>
         )}
@@ -46,11 +50,15 @@ export default function Step1BasicInfo({ form }: Step1BasicInfoProps) {
         name="title"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Pozisyon / Unvan *</FormLabel>
+            <FormLabel className="text-white">Position / Title *</FormLabel>
             <FormControl>
-              <Input placeholder="Örn: Frontend Developer" {...field} />
+              <Input
+                placeholder="e.g. Frontend Developer"
+                className="bg-gray-800 border-gray-600 text-white placeholder-gray-400"
+                {...field}
+              />
             </FormControl>
-            <FormDescription>Mevcut veya hedef pozisyonunuz</FormDescription>
+            <FormDescription className="text-gray-400">Your current or target position</FormDescription>
             <FormMessage />
           </FormItem>
         )}
@@ -61,19 +69,19 @@ export default function Step1BasicInfo({ form }: Step1BasicInfoProps) {
         name="language"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>CV Dili *</FormLabel>
+            <FormLabel className="text-white">CV Language *</FormLabel>
             <Select onValueChange={field.onChange} defaultValue={field.value}>
               <FormControl>
-                <SelectTrigger>
-                  <SelectValue placeholder="CV dilini seçin" />
+                <SelectTrigger className="bg-gray-800 border-gray-600 text-white">
+                  <SelectValue placeholder="Select CV language" />
                 </SelectTrigger>
               </FormControl>
-              <SelectContent>
-                <SelectItem value="tr">Türkçe</SelectItem>
-                <SelectItem value="en">İngilizce</SelectItem>
+              <SelectContent className="bg-gray-800 border-gray-600">
+                <SelectItem value="tr" className="text-white hover:bg-gray-700">Turkish</SelectItem>
+                <SelectItem value="en" className="text-white hover:bg-gray-700">English</SelectItem>
               </SelectContent>
             </Select>
-            <FormDescription>CV&apos;niz hangi dilde oluşturulacak?</FormDescription>
+            <FormDescription className="text-gray-400">Which language should your CV be in?</FormDescription>
             <FormMessage />
           </FormItem>
         )}
@@ -84,12 +92,17 @@ export default function Step1BasicInfo({ form }: Step1BasicInfoProps) {
         name="targetRole"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Hedef Pozisyon (Opsiyonel)</FormLabel>
+            <FormLabel className="text-white">Target Position (Optional)</FormLabel>
             <FormControl>
-              <Input placeholder="Örn: Frontend Developer, Satış Uzmanı" {...field} value={field.value || ""} />
+              <Input
+                placeholder="e.g. Frontend Developer, Sales Specialist"
+                className="bg-gray-800 border-gray-600 text-white placeholder-gray-400"
+                {...field}
+                value={field.value || ""}
+              />
             </FormControl>
-            <FormDescription>
-              Belirli bir pozisyon için CV hazırlıyorsanız buraya yazın
+            <FormDescription className="text-gray-400">
+              If you're preparing a CV for a specific position, enter it here
             </FormDescription>
             <FormMessage />
           </FormItem>

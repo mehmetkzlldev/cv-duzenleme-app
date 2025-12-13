@@ -31,9 +31,9 @@ export default function Step3Education({ form }: Step3EducationProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold mb-2">Eğitim</h2>
-        <p className="text-muted-foreground">
-          Eğitim geçmişinizi ekleyin (en az bir eğitim gereklidir)
+        <h2 className="text-2xl font-bold mb-2 text-white">Education</h2>
+        <p className="text-gray-400">
+          Add your educational background (at least one education required)
         </p>
       </div>
 
@@ -62,9 +62,9 @@ export default function Step3Education({ form }: Step3EducationProps) {
                       name={`education.${index}.school`}
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Okul *</FormLabel>
+                          <FormLabel className="text-white">School *</FormLabel>
                           <FormControl>
-                            <Input placeholder="Üniversite/Lise adı" {...field} />
+                            <Input placeholder="University/High School name" className="bg-gray-800 border-gray-600 text-white placeholder-gray-400" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -76,9 +76,9 @@ export default function Step3Education({ form }: Step3EducationProps) {
                       name={`education.${index}.department`}
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Bölüm *</FormLabel>
+                          <FormLabel className="text-white">Department *</FormLabel>
                           <FormControl>
-                            <Input placeholder="Bölüm/Fakülte" {...field} />
+                            <Input placeholder="Department/Faculty" className="bg-gray-800 border-gray-600 text-white placeholder-gray-400" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -91,9 +91,9 @@ export default function Step3Education({ form }: Step3EducationProps) {
                         name={`education.${index}.startDate`}
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Başlangıç *</FormLabel>
+                            <FormLabel className="text-white">Start *</FormLabel>
                             <FormControl>
-                              <Input type="month" {...field} />
+                              <Input type="month" className="bg-gray-800 border-gray-600 text-white" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -105,13 +105,14 @@ export default function Step3Education({ form }: Step3EducationProps) {
                         name={`education.${index}.endDate`}
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Bitiş</FormLabel>
+                            <FormLabel className="text-white">End</FormLabel>
                             <FormControl>
                               <Input
                                 type="month"
+                                className="bg-gray-800 border-gray-600 text-white placeholder-gray-400"
                                 {...field}
                                 value={field.value || ""}
-                                placeholder="Devam ediyorsa boş bırakın"
+                                placeholder="Leave blank if ongoing"
                               />
                             </FormControl>
                             <FormMessage />
@@ -131,10 +132,10 @@ export default function Step3Education({ form }: Step3EducationProps) {
         type="button"
         variant="outline"
         onClick={addEducation}
-        className="w-full gap-2"
+        className="w-full gap-2 border-gray-600 text-white hover:bg-gray-800"
       >
         <Plus className="w-4 h-4" />
-        Eğitim Ekle
+        Add Education
       </Button>
     </div>
   );

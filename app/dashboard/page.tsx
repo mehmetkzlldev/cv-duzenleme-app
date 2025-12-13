@@ -1,18 +1,16 @@
-// Dashboard Page - CV Yönetim Paneli
+// Dashboard Page - Netflix-style CV Management
 //
 // Server Component - Session kontrolü ile korumalı sayfa
-// Arama, filtreleme ve CV yönetimi özellikleri
+// Netflix-style layout with CV rows and cards
 
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getAuthSession } from "@/lib/auth-server";
 import { prisma } from "@/lib/prisma";
-import { FileText, Plus, LayoutDashboard } from "lucide-react";
+import { Plus, Star, Clock, TrendingUp, Search, Filter, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import CvList from "@/components/dashboard/CvList";
 import DashboardFilters from "@/components/dashboard/DashboardFilters";
-import AnimatedContainer from "@/components/ui/animated-container";
 
 interface SearchParams {
   q?: string;
@@ -47,7 +45,6 @@ export default async function DashboardPage({
   };
 
   // Arama filtresi (title, targetRole veya generatedText içinde)
-  // SQLite case-sensitive olduğu için mode: "insensitive" kullanılamaz
   if (searchQuery) {
     where.OR = [
       { title: { contains: searchQuery } },
@@ -91,132 +88,192 @@ export default async function DashboardPage({
     },
   });
 
+  // Parse tags from JSON string to array
+  const parsedCvs = cvs.map(cv => ({
+    ...cv,
+    tags: cv.tags ? JSON.parse(cv.tags) : [],
+  }));
+
+  // Separate favorites and recent
+  const favorites = parsedCvs.filter(cv => cv.isFavorite);
+  const recent = parsedCvs.filter(cv => !cv.isFavorite).slice(0, 10);
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
-      <div className="container mx-auto px-4 py-8 md:py-12">
-        <AnimatedContainer variant="fadeDown" className="mb-8">
-          <h1 className="text-3xl md:text-4xl font-bold mb-2 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            CV Yönetim Paneli
-          </h1>
-          <p className="text-muted-foreground">
-            Merhaba, <span className="font-semibold text-foreground">{userName}</span>! 👋
-          </p>
-        </AnimatedContainer>
+    <div className="min-h-screen bg-black text-white">
+      {/* Hero Section */}
+      <section className="relative py-20 bg-gradient-to-b from-gray-900 to-black">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto text-center">
+            <h1 className="text-5xl md:text-6xl font-bold mb-4">
+              Welcome back, <span className="text-red-600">{userName}</span>
+            </h1>
+            <p className="text-xl text-gray-400 mb-8">
+              Your CV collection awaits. Create, manage, and perfect your professional documents.
+            </p>
 
-        <div className="grid gap-6">
-          {/* Yeni CV Oluştur Card */}
-          <AnimatedContainer delay={0.1}>
-            <Card className="border-2 hover:border-primary transition-colors">
-              <CardHeader>
-                <div className="flex items-center gap-4">
-                  <div className="p-3 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg">
-                    <Plus className="w-6 h-6 text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <CardTitle>Yeni CV Oluştur</CardTitle>
-                    <CardDescription>
-                      AI ile yeni bir CV oluşturun ve kaydedin
-                    </CardDescription>
-                  </div>
-                  <Link href="/cv">
-                    <Button className="gap-2">
-                      <Plus className="w-4 h-4" />
-                      Oluştur
-                    </Button>
-                  </Link>
-                </div>
-              </CardHeader>
-            </Card>
-          </AnimatedContainer>
-
-          {/* Kayıtlı CV'lerim */}
-          <AnimatedContainer delay={0.2}>
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between flex-wrap gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg">
-                      <FileText className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle>Kayıtlı CV&apos;lerim</CardTitle>
-                      <CardDescription>
-                        CV&apos;lerinizi arayın, filtreleyin ve yönetin
-                      </CardDescription>
-                    </div>
-                  </div>
-                  {cvs.length > 0 && (
-                    <div className="text-sm text-muted-foreground">
-                      Toplam {cvs.length} CV
-                    </div>
-                  )}
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                {/* Filtreler */}
-                <DashboardFilters />
-
-                {/* CV Listesi */}
-                {cvs.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center py-12 text-center border-2 border-dashed rounded-lg">
-                    <FileText className="w-16 h-16 text-muted-foreground/30 mb-4" />
-                    <h3 className="text-lg font-semibold mb-2">
-                      {searchQuery || languageFilter !== "all" || styleFilter !== "all" || favoriteOnly
-                        ? "Kriterlere uyan CV bulunamadı"
-                        : "Henüz kayıtlı CV yok"}
-                    </h3>
-                    <p className="text-sm text-muted-foreground mb-6 max-w-md">
-                      {searchQuery || languageFilter !== "all" || styleFilter !== "all" || favoriteOnly
-                        ? "Farklı filtreler deneyin veya yeni bir CV oluşturun."
-                        : "Henüz kayıtlı bir CV'niz yok. Hemen bir tane oluştur ve profesyonel CV'nizi hazırla!"}
-                    </p>
-                    <Link href="/cv">
-                      <Button className="gap-2">
-                        <Plus className="w-4 h-4" />
-                        {searchQuery || languageFilter !== "all" || styleFilter !== "all" || favoriteOnly
-                          ? "Yeni CV Oluştur"
-                          : "İlk CV'nizi Oluşturun"}
-                      </Button>
-                    </Link>
-                  </div>
-                ) : (
-                  <CvList
-                    cvs={cvs.map((cv) => ({
-                      ...cv,
-                      createdAt: cv.createdAt.toISOString(),
-                      updatedAt: cv.updatedAt.toISOString(),
-                    }))}
-                  />
-                )}
-              </CardContent>
-            </Card>
-          </AnimatedContainer>
-
-          {/* Kullanıcı Bilgileri */}
-          <AnimatedContainer delay={0.3}>
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <LayoutDashboard className="w-5 h-5" />
-                  Hesap Bilgileri
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <div>
-                    <p className="text-sm font-medium text-muted-foreground">Ad Soyad</p>
-                    <p className="text-base">{session.user.name || "Belirtilmemiş"}</p>
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium text-muted-foreground">Email</p>
-                    <p className="text-base">{session.user.email}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </AnimatedContainer>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/cv">
+                <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 text-lg font-semibold rounded-lg flex items-center gap-2">
+                  <Plus className="w-5 h-5" />
+                  Create New CV
+                </Button>
+              </Link>
+              <Button variant="outline" className="border-gray-600 text-white hover:bg-gray-800 px-8 py-4 text-lg">
+                <Search className="w-5 h-5 mr-2" />
+                Browse All
+              </Button>
+            </div>
+          </div>
         </div>
+      </section>
+
+      {/* CV Rows */}
+      <div className="pb-20">
+        {/* Favorites Row */}
+        {favorites.length > 0 && (
+          <section className="py-8">
+            <div className="container mx-auto px-4">
+              <div className="flex items-center gap-4 mb-6">
+                <Star className="w-8 h-8 text-yellow-500" />
+                <h2 className="text-2xl md:text-3xl font-bold">My Favorites</h2>
+              </div>
+              <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+                {favorites.map((cv) => (
+                  <CvCard key={cv.id} cv={cv} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Recent CVs Row */}
+        <section className="py-8">
+          <div className="container mx-auto px-4">
+            <div className="flex items-center gap-4 mb-6">
+              <Clock className="w-8 h-8 text-blue-500" />
+              <h2 className="text-2xl md:text-3xl font-bold">Recent CVs</h2>
+            </div>
+            <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+              {recent.map((cv) => (
+                <CvCard key={cv.id} cv={cv} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* All CVs Section */}
+        <section className="py-8">
+          <div className="container mx-auto px-4">
+            <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center gap-4">
+                <TrendingUp className="w-8 h-8 text-green-500" />
+                <h2 className="text-2xl md:text-3xl font-bold">All CVs</h2>
+                <span className="text-gray-400">({parsedCvs.length} total)</span>
+              </div>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-800">
+                  <Filter className="w-4 h-4 mr-2" />
+                  Filters
+                </Button>
+                <Button variant="outline" size="sm" className="border-gray-600 text-white hover:bg-gray-800">
+                  <Search className="w-4 h-4 mr-2" />
+                  Search
+                </Button>
+              </div>
+            </div>
+
+            {parsedCvs.length === 0 ? (
+              <div className="text-center py-20">
+                <div className="w-24 h-24 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Plus className="w-12 h-12 text-gray-400" />
+                </div>
+                <h3 className="text-2xl font-bold mb-4">No CVs yet</h3>
+                <p className="text-gray-400 mb-8 max-w-md mx-auto">
+                  Start building your professional portfolio by creating your first CV with our AI-powered generator.
+                </p>
+                <Link href="/cv">
+                  <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 text-lg font-semibold rounded-lg">
+                    Create Your First CV
+                  </Button>
+                </Link>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {parsedCvs.map((cv) => (
+                  <CvCard key={cv.id} cv={cv} detailed />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
       </div>
     </div>
+  );
+}
+
+// Netflix-style CV Card Component
+function CvCard({ cv, detailed = false }: { cv: any; detailed?: boolean }) {
+  const formatDate = (date: Date) => {
+    return new Date(date).toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    });
+  };
+
+  if (detailed) {
+    return (
+      <Link href={`/cv/${cv.id}`}>
+        <div className="bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-colors group cursor-pointer">
+          <div className="aspect-video bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center">
+            <div className="text-white text-center">
+              <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                <FileText className="w-8 h-8" />
+              </div>
+              <div className="text-sm font-medium">{cv.language.toUpperCase()}</div>
+            </div>
+          </div>
+          <div className="p-4">
+            <h3 className="font-semibold text-lg mb-2 line-clamp-2 group-hover:text-red-400 transition-colors">
+              {cv.title}
+            </h3>
+            <p className="text-gray-400 text-sm mb-2">{cv.targetRole}</p>
+            <div className="flex items-center justify-between text-xs text-gray-500">
+              <span>{formatDate(cv.createdAt)}</span>
+              {cv.isFavorite && <Star className="w-4 h-4 text-yellow-500 fill-current" />}
+            </div>
+            {cv.tags && cv.tags.length > 0 && (
+              <div className="flex flex-wrap gap-1 mt-2">
+                {cv.tags.slice(0, 2).map((tag: string) => (
+                  <span key={tag} className="bg-gray-700 text-xs px-2 py-1 rounded">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </Link>
+    );
+  }
+
+  return (
+    <Link href={`/cv/${cv.id}`}>
+      <div className="flex-shrink-0 w-48 bg-gray-800 rounded-lg overflow-hidden hover:bg-gray-700 transition-colors group cursor-pointer">
+        <div className="aspect-video bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center">
+          <FileText className="w-8 h-8 text-white" />
+        </div>
+        <div className="p-3">
+          <h3 className="font-medium text-sm mb-1 line-clamp-2 group-hover:text-red-400 transition-colors">
+            {cv.title}
+          </h3>
+          <p className="text-gray-400 text-xs">{cv.targetRole}</p>
+          <div className="flex items-center justify-between mt-2">
+            <span className="text-xs text-gray-500">{formatDate(cv.createdAt)}</span>
+            {cv.isFavorite && <Star className="w-3 h-3 text-yellow-500 fill-current" />}
+          </div>
+        </div>
+      </div>
+    </Link>
   );
 }

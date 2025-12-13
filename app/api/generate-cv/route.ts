@@ -5,6 +5,8 @@ import { CvRequestData } from "@/lib/types";
 import { getAuthSession } from "@/lib/auth-server";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = 'force-dynamic';
+
 /**
  * CV Generation API Route
  * 

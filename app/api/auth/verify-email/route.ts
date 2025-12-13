@@ -77,7 +77,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error("Email verification error:", error);
 
-    await logAuditEvent("email_verify_success", {
+    await logAuditEvent("email_verify_fail", {
       ipAddress,
       userAgent,
       metadata: {

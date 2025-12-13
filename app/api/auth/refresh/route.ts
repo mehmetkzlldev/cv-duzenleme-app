@@ -13,6 +13,8 @@ import {
 import { logAuditEvent } from "@/lib/security/audit";
 import { getClientIp, getUserAgent } from "@/lib/security/rate-limit";
 
+export const dynamic = 'force-dynamic';
+
 const refreshSchema = z.object({
   refreshToken: z.string().min(1, "Refresh token gereklidir"),
 });

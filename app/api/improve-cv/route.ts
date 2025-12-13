@@ -5,6 +5,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { generateCvWithGroq } from "@/lib/groq";
 
+export const dynamic = 'force-dynamic';
+
 interface ImproveCvRequest {
   cvText: string;
   suggestions: string[];

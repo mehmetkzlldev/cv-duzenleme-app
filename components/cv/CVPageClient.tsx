@@ -31,11 +31,11 @@ interface CVPageClientProps {
 const TOTAL_STEPS = 5;
 
 const STEPS = [
-  { number: 1, title: "Temel Bilgiler", description: "Kişisel bilgiler" },
-  { number: 2, title: "Özet & Yetenekler", description: "Özet ve yetenekler" },
-  { number: 3, title: "Eğitim", description: "Eğitim geçmişi" },
-  { number: 4, title: "Deneyim", description: "İş deneyimi" },
-  { number: 5, title: "Diller & Notlar", description: "Son adımlar" },
+  { number: 1, title: "Basic Information", description: "Personal details" },
+  { number: 2, title: "Summary & Skills", description: "Professional summary and skills" },
+  { number: 3, title: "Education", description: "Educational background" },
+  { number: 4, title: "Experience", description: "Work experience" },
+  { number: 5, title: "Languages & Notes", description: "Additional information" },
 ];
 
 // Step animasyon variants
@@ -295,286 +295,186 @@ export default function CVPageClient({ session }: CVPageClientProps) {
     URL.revokeObjectURL(url);
   };
 
-  // Session yoksa - bilgi kartı göster
+  // Session yoksa - Netflix-style sign-in prompt
   if (!session) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 py-8 md:py-12">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-8"
-          >
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h1 className="text-3xl md:text-4xl font-bold mb-2 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                  CV Oluştur
-                </h1>
-                <p className="text-muted-foreground">
-                  Bilgilerinizi doldurun, profesyonel CV'nizi oluşturun
-                </p>
-              </div>
-              <Link href="/">
-                <Button variant="outline" size="sm">
-                  Ana Sayfa
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-          >
-            <Card className="shadow-lg border-2 border-primary/20">
-              <CardHeader className="text-center pb-4">
-                <div className="mx-auto mb-4 p-4 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full w-20 h-20 flex items-center justify-center">
-                  <FileText className="w-10 h-10 text-white" />
-                </div>
-                <CardTitle className="text-2xl md:text-3xl mb-2">
-                  CV&apos;lerini Kaydetmek İçin Giriş Yap
-                </CardTitle>
-                <CardDescription className="text-base">
-                  CV&apos;lerini kaydetmek ve yeniden görüntülemek için giriş yapmalısın.
-                  <br />
-                  Giriş yapmadan da CV oluşturabilirsin, ancak kaydetmek için hesap gereklidir.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <Link href="/login" className="block">
-                    <Button
-                      className="w-full h-auto py-6 flex flex-col gap-2 group"
-                      size="lg"
-                    >
-                      <LogIn className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
-                      <div>
-                        <div className="font-semibold">Giriş Yap</div>
-                        <div className="text-xs font-normal opacity-90">
-                          Mevcut hesabına giriş yap
-                        </div>
-                      </div>
-                    </Button>
-                  </Link>
-                  <Link href="/register" className="block">
-                    <Button
-                      className="w-full h-auto py-6 flex flex-col gap-2 group"
-                      variant="outline"
-                      size="lg"
-                    >
-                      <UserPlus className="w-6 h-6 group-hover:scale-110 transition-transform" />
-                      <div>
-                        <div className="font-semibold">Kayıt Ol</div>
-                        <div className="text-xs font-normal opacity-90">
-                          Yeni hesap oluştur
-                        </div>
-                      </div>
-                    </Button>
-                  </Link>
-                </div>
-
-                <div className="pt-4 border-t">
-                  <div className="bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 rounded-lg p-4 flex items-start gap-3">
-                    <Info className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" />
-                    <div className="text-sm text-blue-800 dark:text-blue-200">
-                      <p className="font-medium mb-1">Giriş yapmadan devam edebilirsin</p>
-                      <p>
-                        Ancak CV&apos;lerin kaydedilmeyecek ve daha sonra erişemeyeceksin.
-                        Tam özelliklere erişmek için lütfen giriş yap veya kayıt ol.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-        </div>
+      <div className="min-h-screen bg-black text-white flex items-center justify-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="max-w-md mx-auto text-center"
+        >
+          <div className="w-24 h-24 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
+            <FileText className="w-12 h-12 text-white" />
+          </div>
+          <h1 className="text-3xl font-bold mb-4">Sign In Required</h1>
+          <p className="text-gray-400 mb-8">
+            To save and manage your CVs, you need to sign in to your account.
+            You can still create CVs without signing in, but they won't be saved.
+          </p>
+          <div className="space-y-4">
+            <Link href="/login">
+              <Button className="w-full bg-red-600 hover:bg-red-700 text-white py-3">
+                <LogIn className="w-5 h-5 mr-2" />
+                Sign In
+              </Button>
+            </Link>
+            <Link href="/register">
+              <Button variant="outline" className="w-full border-gray-600 text-white hover:bg-gray-800 py-3">
+                <UserPlus className="w-5 h-5 mr-2" />
+                Create Account
+              </Button>
+            </Link>
+          </div>
+        </motion.div>
       </div>
     );
   }
 
-  // Session varsa - multi-step form göster
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 py-8 md:py-12">
-      <div className="container mx-auto px-4 max-w-7xl">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
-        >
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h1 className="text-3xl md:text-4xl font-bold mb-2 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                CV Oluştur
-              </h1>
-              <p className="text-muted-foreground">
-                Adım adım bilgilerinizi girin, profesyonel CV'nizi oluşturun
-              </p>
+    <div className="min-h-screen bg-black text-white">
+      {/* Header */}
+      <div className="bg-black/80 backdrop-blur-sm border-b border-gray-800 py-4">
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <Link href="/" className="text-red-600 font-bold text-2xl">
+                CVFLIX
+              </Link>
+              <div className="hidden md:block">
+                <span className="text-gray-400">•</span>
+                <span className="text-gray-400 ml-4">Create Your CV</span>
+              </div>
             </div>
-            <div className="flex gap-2">
+            <div className="flex items-center gap-4">
               <Link href="/dashboard">
-                <Button variant="outline" size="sm">
-                  Dashboard
+                <Button variant="ghost" className="text-white hover:bg-gray-800">
+                  My CVs
                 </Button>
               </Link>
               <Link href="/">
-                <Button variant="outline" size="sm">
-                  Ana Sayfa
+                <Button variant="ghost" className="text-white hover:bg-gray-800">
+                  Home
                 </Button>
               </Link>
             </div>
           </div>
-        </motion.div>
+        </div>
+      </div>
 
+      <div className="container mx-auto px-4 py-8">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
-            <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
-              {/* Form Sidebar */}
+            <div className="grid lg:grid-cols-2 gap-8">
+              {/* Form Section */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="lg:col-span-2"
+                className="space-y-6"
               >
-                <Card className="shadow-lg">
-                  <CardHeader>
-                    <CardTitle>CV Bilgileri</CardTitle>
-                    <CardDescription>
-                      Adım {currentStep}/{TOTAL_STEPS} - {STEPS[currentStep - 1].title}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    {/* Stepper */}
-                    <FormStepper
-                      currentStep={currentStep}
-                      totalSteps={TOTAL_STEPS}
-                      steps={STEPS}
-                    />
+                {/* Progress Header */}
+                <div className="bg-gray-900 rounded-lg p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h2 className="text-2xl font-bold">Create Your CV</h2>
+                    <span className="text-red-600 font-semibold">
+                      Step {currentStep} of {TOTAL_STEPS}
+                    </span>
+                  </div>
 
-                    {/* Info Message */}
+                  {/* Progress Bar */}
+                  <div className="w-full bg-gray-800 rounded-full h-2 mb-4">
                     <motion.div
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="mb-6 p-3 bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-800 rounded-lg flex items-start gap-3"
-                    >
-                      <Info className="w-5 h-5 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
-                      <p className="text-sm text-green-800 dark:text-green-200">
-                        <strong>Otomatik kayıt:</strong> Form verilerin tarayıcında saklanır ve istediğin zaman geri dönebilirsin.
-                      </p>
-                    </motion.div>
+                      className="bg-red-600 h-2 rounded-full"
+                      initial={{ width: 0 }}
+                      animate={{ width: `${(currentStep / TOTAL_STEPS) * 100}%` }}
+                      transition={{ duration: 0.5 }}
+                    />
+                  </div>
 
-                    {/* Step Content */}
-                    <div className="relative min-h-[400px]">
-                      <AnimatePresence mode="wait" custom={direction}>
-                        <motion.div
-                          key={currentStep}
-                          custom={direction}
-                          variants={stepVariants}
-                          initial="enter"
-                          animate="center"
-                          exit="exit"
-                          transition={{
-                            x: { type: "spring", stiffness: 300, damping: 30 },
-                            opacity: { duration: 0.2 },
-                          }}
-                        >
-                          {currentStep === 1 && <Step1BasicInfo form={form} />}
-                          {currentStep === 2 && <Step2SummarySkills form={form} />}
-                          {currentStep === 3 && <Step3Education form={form} />}
-                          {currentStep === 4 && <Step4Experience form={form} />}
-                          {currentStep === 5 && <Step5LanguagesNotes form={form} />}
-                        </motion.div>
-                      </AnimatePresence>
-                    </div>
+                  <p className="text-gray-400">
+                    {STEPS[currentStep - 1].title} - {STEPS[currentStep - 1].description}
+                  </p>
+                </div>
 
-                    {/* Navigation Buttons */}
-                    <div className="flex justify-between mt-8 pt-6 border-t">
+                {/* Form Steps */}
+                <AnimatePresence mode="wait" custom={direction}>
+                  <motion.div
+                    key={currentStep}
+                    custom={direction}
+                    variants={stepVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{
+                      x: { type: "spring", stiffness: 300, damping: 30 },
+                      opacity: { duration: 0.2 },
+                    }}
+                    className="bg-gray-900 rounded-lg p-6"
+                  >
+                    {currentStep === 1 && <Step1BasicInfo form={form} />}
+                    {currentStep === 2 && <Step2SummarySkills form={form} />}
+                    {currentStep === 3 && <Step3Education form={form} />}
+                    {currentStep === 4 && <Step4Experience form={form} />}
+                    {currentStep === 5 && <Step5LanguagesNotes form={form} />}
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Navigation */}
+                <div className="flex justify-between items-center bg-gray-900 rounded-lg p-6">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handlePrevious}
+                    disabled={currentStep === 1}
+                    className="border-gray-600 text-white hover:bg-gray-800 disabled:opacity-50"
+                  >
+                    <ChevronLeft className="w-4 h-4 mr-2" />
+                    Previous
+                  </Button>
+
+                  <div className="flex gap-2">
+                    {currentStep < TOTAL_STEPS ? (
                       <Button
                         type="button"
-                        variant="outline"
-                        onClick={handlePrevious}
-                        disabled={currentStep === 1 || loading}
-                        className="gap-2"
+                        onClick={handleNext}
+                        disabled={loading}
+                        className="bg-red-600 hover:bg-red-700 text-white"
                       >
-                        <ChevronLeft className="w-4 h-4" />
-                        Geri
+                        Next
+                        <ChevronRight className="w-4 h-4 ml-2" />
                       </Button>
-
-                      {currentStep < TOTAL_STEPS ? (
-                        <Button
-                          type="button"
-                          onClick={handleNext}
-                          disabled={loading}
-                          className="gap-2"
-                        >
-                          İleri
-                          <ChevronRight className="w-4 h-4" />
-                        </Button>
-                      ) : (
-                        <Button
-                          type="submit"
-                          disabled={loading}
-                          size="lg"
-                          className="gap-2"
-                        >
-                          {loading ? (
-                            <>
-                              <Loader2 className="w-5 h-5 animate-spin" />
-                              CV Oluşturuluyor...
-                            </>
-                          ) : (
-                            <>
-                              <FileText className="w-5 h-5" />
-                              CV Oluştur ve Kaydet
-                            </>
-                          )}
-                        </Button>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
+                    ) : (
+                      <Button
+                        type="submit"
+                        disabled={loading}
+                        className="bg-red-600 hover:bg-red-700 text-white min-w-[120px]"
+                      >
+                        {loading ? (
+                          <>
+                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            Creating...
+                          </>
+                        ) : (
+                          <>
+                            Create CV
+                            <ArrowRight className="w-4 h-4 ml-2" />
+                          </>
+                        )}
+                      </Button>
+                    )}
+                  </div>
+                </div>
               </motion.div>
 
-              {/* Preview Sidebar */}
+              {/* Preview Section */}
               <motion.div
-                ref={previewRef}
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="lg:sticky lg:top-8 lg:h-fit transition-all duration-500"
+                className="space-y-6"
               >
-                <div className="space-y-4">
+                <div className="bg-gray-900 rounded-lg p-6 sticky top-24">
                   <CvPreviewHeader cvText={cvText} onDownloadTxt={handleDownload} />
                   <CvPreview cvText={cvText || ""} isLoading={loading} />
-
-                  {/* CV kaydedildiyse Dashboard linki */}
-                  {cvId && cvText && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="mt-4"
-                    >
-                      <Card className="border-green-200 bg-green-50 dark:bg-green-950">
-                        <CardContent className="p-4">
-                          <div className="flex items-center justify-between">
-                            <div className="flex-1">
-                              <p className="text-sm font-medium text-green-800 dark:text-green-200">
-                                ✅ CV kaydedildi!
-                              </p>
-                              <p className="text-xs text-green-600 dark:text-green-300 mt-1">
-                                Dashboard&apos;dan tüm CV&apos;lerini görüntüleyebilirsin.
-                              </p>
-                            </div>
-                            <Link href="/dashboard">
-                              <Button size="sm" variant="outline" className="gap-2">
-                                Dashboard&apos;a Git
-                                <ArrowRight className="w-4 h-4" />
-                              </Button>
-                            </Link>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </motion.div>
-                  )}
                 </div>
               </motion.div>
             </div>

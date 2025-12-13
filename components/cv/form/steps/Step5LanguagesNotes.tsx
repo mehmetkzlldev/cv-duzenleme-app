@@ -30,9 +30,9 @@ export default function Step5LanguagesNotes({ form }: Step5LanguagesNotesProps) 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold mb-2">Diller ve Ek Notlar</h2>
-        <p className="text-muted-foreground">
-          Dil bilgilerinizi ve varsa ek notlarınızı ekleyin
+        <h2 className="text-2xl font-bold mb-2 text-white">Languages & Additional Notes</h2>
+        <p className="text-gray-400">
+          Add your language skills and any additional notes
         </p>
       </div>
 

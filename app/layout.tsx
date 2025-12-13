@@ -18,11 +18,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body className={inter.className}>
         <SessionProvider>
           <MainHeader />
-          <main>{children}</main>
+          <main className="min-h-screen bg-black text-white pt-16 lg:pt-20">
+            {children}
+          </main>
           <Toaster />
         </SessionProvider>
       </body>
